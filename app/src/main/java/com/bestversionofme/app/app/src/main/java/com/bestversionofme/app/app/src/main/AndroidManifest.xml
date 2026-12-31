@@ -15,7 +15,9 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".DailyWidgetReceiver" android:exported="true">
+        <receiver
+            android:name=".DailyWidgetReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -24,7 +26,9 @@
                 android:resource="@xml/daily_widget_info" />
         </receiver>
 
-        <receiver android:name=".ProgressWidgetReceiver" android:exported="true">
+        <receiver
+            android:name=".ProgressWidgetReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -33,7 +37,9 @@
                 android:resource="@xml/progress_widget_info" />
         </receiver>
 
-        <receiver android:name=".CalendarWidgetReceiver" android:exported="true">
+        <receiver
+            android:name=".CalendarWidgetReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -42,7 +48,9 @@
                 android:resource="@xml/calendar_widget_info" />
         </receiver>
 
-        <receiver android:name=".InspirationWidgetReceiver" android:exported="true">
+        <receiver
+            android:name=".InspirationWidgetReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
