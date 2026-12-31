@@ -1,0 +1,17 @@
+{
+  "name": "The Best Version of Me 2027",
+  "short_name": "Best Version 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#171717",
+  "description": "A complete fresh start \u2014 personal 2027 life dashboard.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

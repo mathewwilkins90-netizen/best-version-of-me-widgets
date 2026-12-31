@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="The Best Version of Me — personal 2027 life dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>The Best Version of Me · 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--panel2:#242321;--gold:#c6a45c;--gold2:#e4cd91;--text:#f4eee2;--muted:#b6ad9e;--line:#51432a;--green:#7fbd91}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#111 0%,#191817 55%,#111 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:32px}
+header{padding:28px 18px 18px;max-width:900px;margin:auto} .eyebrow{color:var(--gold);letter-spacing:.18em;font-size:11px;font-weight:800}
+h1{font:700 clamp(29px,7vw,46px)/1.08 Georgia,serif;margin:8px 0;color:#f4e8cd}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:900px;margin:auto;padding:0 14px}.hero,.card{background:linear-gradient(145deg,#22211f,#171717);border:1px solid #403724;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 12px 28px #0004}
+.hero{padding:20px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.stat{background:#292723;border-radius:13px;padding:13px}.stat small{display:block;color:var(--gold);font-size:10px;letter-spacing:.1em;font-weight:800}.stat strong{font:700 25px Georgia,serif;display:block;margin-top:4px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 13px;position:sticky;top:0;background:#111e;backdrop-filter:blur(12px);z-index:4}
+nav button,.btn{border:1px solid #5a4a2c;background:#25231f;color:var(--text);border-radius:999px;padding:9px 13px;font-weight:650;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}
+h2{font:700 24px Georgia,serif;color:var(--gold2);margin:4px 0 12px}h3{font-size:16px;margin:4px 0 10px;color:#f1dfb7}
+p,small,.muted{color:var(--muted)}.muted{font-size:12px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,textarea,select{width:100%;background:#111;border:1px solid #51452f;color:var(--text);padding:11px 12px;border-radius:10px;font:inherit}
+textarea{min-height:86px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--text)}.check input{width:19px;height:19px;accent-color:var(--gold);flex:none;margin:2px 0}
+.progress{height:9px;background:#38352f;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,#a88643,#e4cd91);width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid #39352d}th{color:var(--gold2)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--gold2);font-size:11px}
+.section{display:none}.section.active{display:block}
+.day{padding:9px 0;border-bottom:1px solid #39352d}.day:last-child{border:0}
+button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chart{display:flex;align-items:end;gap:6px;height:145px;padding:10px 3px 3px;border-bottom:1px solid #51452f}.bar-wrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:4px}.bar{width:min(100%,28px);min-height:2px;background:linear-gradient(180deg,#e4cd91,#98753a);border-radius:5px 5px 0 0}.bar-label,.bar-value{font-size:10px;color:var(--gold2);white-space:nowrap}.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-head span{text-align:center;color:var(--gold2);font-size:11px}.cal-day{min-height:55px;border:1px solid #403724;background:#191817;color:var(--text);border-radius:9px;padding:5px;text-align:left}.cal-day.today{border-color:var(--gold)}.cal-day.selected{background:#514127}.cal-day .dot{display:block;color:var(--gold2);font-size:9px}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#29251d;border-radius:7px;color:#d7cdbb;font-size:13px}
+footer{text-align:center;color:#887f70;font-size:11px;padding:18px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}main{padding:0 20px}}
+
+/* Refined interface */
+:root{--bg:#0d0e10;--panel:#191b1f;--panel2:#22252a;--gold:#d2ad67;--gold2:#f0d9a5;--text:#f7f3eb;--muted:#aaa7a0;--line:#3b3428;--green:#8fc6a0}
+body{background:radial-gradient(ellipse at 85% -10%,#3a3020 0%,transparent 38%),linear-gradient(155deg,#0d0e10,#141619 60%,#101113);letter-spacing:.01em}
+header{padding:34px 18px 22px;position:relative}
+header:after{content:"";display:block;width:64px;height:3px;margin-top:20px;border-radius:4px;background:linear-gradient(90deg,var(--gold),transparent)}
+.eyebrow{font-size:10px;letter-spacing:.22em}
+h1{letter-spacing:-.035em;text-wrap:balance}
+header p{max-width:48ch;font-size:14px}
+main{max-width:1040px;padding:0 18px}
+.hero,.card{background:linear-gradient(145deg,rgba(35,37,40,.97),rgba(22,24,27,.98));border:1px solid rgba(210,173,103,.19);border-radius:20px;box-shadow:0 16px 38px #0005}
+.hero{padding:clamp(18px,3vw,28px);position:relative;overflow:hidden}
+.hero:after{content:"2027";position:absolute;right:18px;bottom:-23px;font:700 92px Georgia,serif;color:#fff;opacity:.035;pointer-events:none}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:linear-gradient(145deg,#2b2d30,#222428);border:1px solid #ffffff0b;padding:15px;border-radius:15px}
+.stat small{font-size:10px;letter-spacing:.12em}
+.stat strong{font-size:clamp(20px,4vw,27px)}
+nav{margin:0 -2px 18px;padding:8px 2px 14px;gap:8px;scrollbar-width:thin}
+nav button,.btn{min-height:42px;border:1px solid #4a4233;background:#202226;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+nav button:hover,.btn:hover{border-color:var(--gold);background:#302b22}
+nav button.active,.btn.primary{background:linear-gradient(135deg,#e4c77f,#bd9650);color:#17130b;border-color:#e4c77f;box-shadow:0 5px 16px #c6a45c30}
+.card{padding:clamp(16px,2.4vw,22px);margin-bottom:16px}
+h2{font-size:clamp(23px,4vw,29px);margin:6px 0 16px}
+h3{font-size:17px;letter-spacing:.005em}
+label{font-weight:550}
+input,textarea,select{background:#121417;border:1px solid #45413a;border-radius:12px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:104px}
+input:hover,textarea:hover,select:hover{border-color:#786443}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.check{padding:10px 11px;border:1px solid #ffffff0c;border-radius:12px;background:#ffffff04;margin:5px 0;transition:background .15s,border-color .15s}
+.check:has(input:checked){background:#c6a45c12;border-color:#c6a45c55}
+.check input{accent-color:var(--gold);width:20px;height:20px}
+.progress{height:10px;background:#34363a;border-radius:30px;margin:12px 0}
+.progress span{border-radius:30px}
+.chart{height:160px;gap:8px;padding-top:16px}
+.bar{max-width:34px;box-shadow:0 3px 10px #c6a45c20}
+.bar-label,.bar-value{font-size:10px}
+.cal-head,.cal-grid{gap:6px}
+.cal-day{min-height:clamp(48px,8vw,72px);padding:7px;border-radius:12px;background:#17191c;border-color:#383a3d;transition:background .15s,border-color .15s}
+.cal-day:hover{border-color:var(--gold);background:#29251e}
+.cal-day.selected{background:#4a3b22;border-color:var(--gold);box-shadow:inset 0 0 0 1px #d2ad67}
+.cal-day.today{border-color:#8fc6a0}
+.notice{background:#29271f;border:1px solid #c6a45c25;border-left:3px solid var(--gold);line-height:1.55}
+.actions{gap:10px}
+.pill{background:#c6a45c12}
+table{border-radius:12px;overflow:hidden}td,th{padding:10px 8px}
+footer{padding:28px 18px;color:#918b80}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.section>.card{padding:22px}}
+@media(max-width:480px){header{padding-top:25px}main{padding:0 12px}.hero,.card{border-radius:16px}.cal-day{min-height:46px;padding:5px;font-size:13px}.cal-day .dot{font-size:8px}.chart{gap:3px}.bar-label{font-size:9px}nav{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">YOUR PERSONAL 2027 DASHBOARD</div>
+ <h1>The Best Version<br>of Me</h1>
+ <p>A complete fresh start. Small steps. Big changes. A better future.</p>
+</header>
+<main>
+ <section class="hero">
+  <div class="row"><strong>2027 · Your year, your progress</strong><span class="pill">BLACK · CHARCOAL · GOLD</span></div>
+  <div class="stats">
+   <div class="stat"><small>YOUR THEME</small><strong>Wellbeing</strong></div>
+   <div class="stat"><small>YOUR ROUTINE</small><strong>Small steps</strong></div>
+   <div class="stat"><small>YOUR SPACE</small><strong>Personal</strong></div>
+   <div class="stat"><small>YOUR YEAR</small><strong>2027</strong></div>
+  </div>
+  <p class="muted">A calm space to keep plans, celebrate everyday wins and notice what helps you feel well.</p>
+ </section>
+ <nav id="nav">
+  <button class="active" data-tab="overview">Overview</button><button data-tab="reports">Reports</button><button data-tab="health">Health</button><button data-tab="gym">Gym</button><button data-tab="treatment">Mounjaro</button><button data-tab="wellbeing">Wellbeing</button><button data-tab="calendar">Calendar</button><button data-tab="money">Money</button><button data-tab="goals">Goals</button><button data-tab="memories">Memories</button>
+ </nav>
+ <section id="overview" class="section active">
+  <h2>Your overview</h2>
+  <div class="card"><h3>Daily check-in</h3><div id="dailyList"></div><div class="progress"><span id="dailyProgress"></span></div><div class="muted" id="dailyCount">0 of 6 completed today</div></div>
+  <div class="card"><h3>Progress at a glance</h3><p class="muted">Routine check-ins over the last 7 days.</p><div id="overviewChart" class="chart"></div><div id="overviewSummary" class="muted"></div></div><div class="card"><h3>Monthly focus</h3><label for="monthFocus">Choose a month</label><select id="monthFocus"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select><label for="focusNote">What matters most this month?</label><textarea id="focusNote" placeholder="Set one realistic priority for this month..."></textarea></div>
+  <div class="card"><h3>Your four priorities</h3><div class="grid"><div><b>♥ Health</b><p class="muted">Everyday care, movement and appointments.</p></div><div><b>✦ Wellbeing</b><p class="muted">Confidence, motivation and better routines.</p></div><div><b>£ Financial reset</b><p class="muted">Debt, savings, bills and spending.</p></div><div><b>⌁ Enjoy life</b><p class="muted">Travel, days out, family and memories.</p></div></div></div>
+ </section>
+ <section id="health" class="section">
+  <h2>Health & transformation</h2>
+  <div class="card"><h3>Looking after your health</h3><p class="muted">Use this space for general wellbeing notes, questions for your healthcare team and appointment reminders. Health measures and treatment decisions are best discussed with a qualified professional.</p><div class="notice">Your progress is bigger than a number. Rest, support, enjoyable activities and feeling well all matter.</div></div>
+  <div class="card"><h3>Daily wellbeing trackers</h3><p class="muted">Supportive routine tracking without calorie or macro targets.</p><div id="nutritionTracker" class="grid"></div><h3>Measurements</h3><textarea id="measurements" placeholder="Waist, hips, chest, arms, thighs and date..."></textarea><h3>Food & nutrition</h3><textarea id="nutrition" placeholder="Meals, appetite, food choices and notes..."></textarea><h3>Activity</h3><textarea id="activity" placeholder="Walking, gym, steps and other movement..."></textarea><h3>Health notes</h3><textarea id="healthNotes" placeholder="Blood pressure readings, appointments and questions for your healthcare team..."></textarea></div>
+ </section>
+ <section id="gym" class="section">
+  <h2>Gym & fitness</h2>
+  <div class="card"><div class="row"><h3>Weekly target</h3><span class="pill">2 sessions</span></div><div class="grid"><label class="check"><input type="checkbox" id="gym1">Session 1 completed</label><label class="check"><input type="checkbox" id="gym2">Session 2 completed</label></div><div class="progress"><span id="gymProgress"></span></div><p id="gymCount" class="muted">0 of 2 completed</p></div>
+  <div class="card"><h3>Your active exercise referral programme</h3><p class="muted">Transcribed from your uploaded two-page exercise record.</p><b>Warm-up</b><ul><li>Treadmill — 10 minutes; recorded speed 1.5–2.5 mph.</li><li>Exercise bike — 5 minutes.</li><li>Heel raises — 8 repetitions.</li><li>Calf and quadriceps stretches.</li></ul><b>Cardio</b><ul><li>Cross trainer — 3–4 minutes, resistance 4; 50 calories is the target recorded on the sheet.</li></ul><b>Resistance training — recorded machine settings</b><table><tr><th>Exercise</th><th>Recorded weight</th></tr><tr><td>Leg press</td><td>102 kg</td></tr><tr><td>Chest press</td><td>9 kg</td></tr><tr><td>Shoulder press</td><td>18.5 kg</td></tr><tr><td>Lat pulldown</td><td>27.5 kg</td></tr><tr><td>Upper back row</td><td>27.5 kg</td></tr><tr><td>Abdominals</td><td>23 kg</td></tr></table><p>Sheet records 15 reps, 2–3 sets and 30–60 seconds rest. Cool-down: repeat stretches, holding 10 seconds.</p><div class="notice">Use your active referral programme as directed. Ask your referral instructor to confirm technique, machine settings and starting weights before resuming or changing loads. Do not treat these recorded figures as a new prescription.</div></div>
+  <div class="card"><h3>Workout notes</h3><textarea id="workoutNotes" placeholder="Weights, repetitions, stamina, how you felt and instructor feedback..."></textarea></div>
+ </section>
+ <section id="treatment" class="section">
+  <h2>Mounjaro tracker</h2>
+  <div class="card"><span class="pill">PLANNED START</span><h3 style="font:700 30px Georgia;color:var(--gold2)">11 January 2027</h3><p>Starting dose recorded from your plan: 2.5 mg · once weekly as prescribed.</p><label class="check"><input type="checkbox" id="firstInjection">Mark first injection completed (only after taking it)</label><label for="injectionNotes">Injection and treatment notes</label><textarea id="injectionNotes" placeholder="Date, injection site, side effects, questions for your prescriber..."></textarea><div class="notice">This is a personal record only, not a dosing guide or automatic medication reminder. Follow your prescriber's instructions and seek medical advice for concerns.</div></div>
+ </section>
+ <section id="wellbeing" class="section">
+  <h2>Mental wellbeing</h2>
+  <div class="card"><label for="mood">How are you feeling?</label><select id="mood"><option>Great</option><option selected>Good</option><option>Okay</option><option>Low</option><option>Struggling</option></select><label for="sleep">Sleep</label><select id="sleep"><option>Under 5 hours</option><option>5–6 hours</option><option selected>7–8 hours</option><option>9+ hours</option></select><label for="wellbeingNotes">Gratitude, achievements and thoughts</label><textarea id="wellbeingNotes" placeholder="What went well? What are you proud of? What support might help?"></textarea></div>
+  <div class="card"><h3>Your personal development goals</h3><ul><li>Build confidence and motivation.</li><li>Create better routines.</li><li>Stay positive and celebrate small achievements.</li><li>Make time for yourself.</li></ul></div>
+ </section>
+ <section id="calendar" class="section"><h2>Calendar & planning</h2>
+  <div class="card"><div class="row"><button class="btn" id="prevMonth">← Previous</button><h3 id="calendarTitle">January 2027</h3><button class="btn" id="nextMonth">Next →</button></div><div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="calendarGrid" class="cal-grid"></div><p class="muted">Choose a date to view or add events. Your January work rota is marked.</p></div>
+  <div class="card"><h3 id="selectedDateTitle">Selected day</h3><div id="selectedEvents"></div><label for="eventText">Add an event or reminder</label><input id="eventText" placeholder="Appointment, shift, birthday..."><div class="actions"><button class="btn primary" id="addEvent">Add to calendar</button></div><h3>Weekly planning notes</h3><textarea id="planning" placeholder="Shopping, preparation, personal time and plans..."></textarea><div class="notice">Events are saved on this device. This planner does not sync with your phone calendar or send notifications.</div></div><div class="card"><h3>January work rota</h3><div id="rota"></div></div>
+ </section>
+ <section id="reports" class="section"><h2>Progress reports</h2><div class="card"><label for="reportMonth">Monthly report</label><input id="reportMonth" type="month" value="2027-01"><div id="monthlyReport"></div><div id="monthlyChart" class="chart"></div></div><div class="card"><label for="reportYear">Yearly report</label><select id="reportYear"><option>2027</option><option>2028</option><option>2029</option></select><div id="yearlyReport"></div><div id="yearlyChart" class="chart"></div></div><p class="muted">Reports summarize the routine check-ins you record. They are not medical assessments.</p></section>
+ <section id="money" class="section">
+  <h2>Money & financial reset</h2>
+  <div class="card"><label for="debt">Current debt (£)</label><input id="debt" type="number" min="0" step=".01" placeholder="Enter total debt"><label for="savings">Savings balance (£)</label><input id="savings" type="number" min="0" step=".01" placeholder="Enter savings"><label for="bills">Monthly bills (£)</label><input id="bills" type="number" min="0" step=".01" placeholder="Enter monthly bills"><label for="moneyNotes">Spending, repayments and monthly review</label><textarea id="moneyNotes" placeholder="Record spending, debt repayments, savings targets and notes..."></textarea></div>
+  <div class="card"><h3>Financial goals</h3><ul><li>Reduce debt.</li><li>Build savings.</li><li>Stay on top of bills.</li><li>Monitor everyday spending.</li><li>Save towards holidays and experiences.</li></ul></div>
+ </section>
+ <section id="goals" class="section">
+  <h2>Goals & bucket list</h2>
+  <div class="card"><h3>2027 goals</h3><textarea id="goals">Join Milford Haven Leisure Centre
+Attend two gym sessions each week
+Improve my health and fitness
+Build better routines
+Improve confidence and motivation</textarea></div>
+  <div class="card"><h3>Bucket list</h3><textarea id="bucket">Visit somewhere new
+Enjoy more days out
+Take more photographs
+Build my confidence</textarea></div>
+  <div class="card"><h3>Things I want to enjoy</h3><p>Holidays and travel · Days out · Personal appearance and grooming · Photography and memories · Films and TV · Family and friends.</p></div>
+ </section>
+ <section id="memories" class="section">
+  <h2>Memories & achievements</h2>
+  <div class="card"><label for="memoriesNotes">Your 2027 memory book</label><textarea id="memoriesNotes" placeholder="Special moments, milestones, achievements, days out and memories to keep..."></textarea><p class="muted">Remember to save copies of any photographs separately on your phone.</p></div>
+ </section>
+ <div class="card"><h3>Save & backup</h3><p class="muted">Your entries are saved automatically in this browser on this device. They are not uploaded to an account or synced to another device. Clearing browser data may erase them.</p><div class="actions"><button class="btn primary" id="export">Download my backup</button><button class="btn" id="importBtn">Restore backup</button><button class="btn" id="reset">Reset dashboard</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="muted" id="saveStatus">Your changes save automatically on this device.</p></div>
+</main>
+<footer>THE BEST VERSION OF ME · 2027<br>A complete fresh start.</footer>
+<script>
+const fields=['monthFocus','focusNote','measurements','nutrition','activity','healthNotes','workoutNotes','gym1','gym2','firstInjection','injectionNotes','mood','sleep','wellbeingNotes','appointments','planning','debt','savings','bills','moneyNotes','goals','bucket','memoriesNotes'];
+const defaults={monthFocus:'January',mood:'Good',sleep:'7–8 hours'};
+function load(){try{const d=JSON.parse(localStorage.getItem('bvme2027')||'{}');fields.forEach(id=>{const el=document.getElementById(id);if(el&&d[id]!==undefined){if(el.type==='checkbox')el.checked=!!d[id];else el.value=d[id]}})}catch(e){}}
+function save(){const d={};fields.forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.type==='checkbox'?el.checked:el.value});localStorage.setItem('bvme2027',JSON.stringify(d));const s=document.getElementById('saveStatus');if(s)s.textContent='Saved on this device · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});update()}
+function update(){const n=['gym1','gym2'].filter(id=>document.getElementById(id).checked).length;document.getElementById('gymProgress').style.width=(n*50)+'%';document.getElementById('gymCount').textContent=n+' of 2 completed'}
+const daily=['Follow my usual care plan','Eat regular balanced meals','Keep hydrated','Enjoy some movement','Make time for myself','Record one positive achievement'];
+
+const trackerLabels=['Regular meals','Variety of foods','Hydration','Enjoyable movement','Rest and recovery','Mood check-in'];
+let selectedDate=new Date(2027,0,1),calendarMonth=new Date(2027,0,1);
+const dayKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function getLogs(){try{return JSON.parse(localStorage.getItem('bvmeLogs')||'{}')}catch(e){return {}}}
+function renderNutrition(){const el=document.getElementById('nutritionTracker');trackerLabels.forEach((t,i)=>{const l=document.createElement('label');l.className='check';const c=document.createElement('input');c.type='checkbox';c.dataset.track=i;c.addEventListener('change',()=>{const a=[...document.querySelectorAll('[data-track]')].map(x=>x.checked);const logs=getLogs();logs[dayKey(new Date())]=a;localStorage.setItem('bvmeLogs',JSON.stringify(logs));renderReports();renderOverviewChart()});l.append(c,document.createTextNode(t));el.append(l)});const a=getLogs()[dayKey(new Date())]||[];document.querySelectorAll('[data-track]').forEach((x,i)=>x.checked=!!a[i])}
+function addBar(el,label,n,max){const w=document.createElement('div');w.className='bar-wrap';const v=document.createElement('span');v.className='bar-value';v.textContent=n;const b=document.createElement('div');b.className='bar';b.style.height=Math.max(2,n/max*100)+'%';const l=document.createElement('span');l.className='bar-label';l.textContent=label;w.append(v,b,l);el.append(w)}
+function renderOverviewChart(){const el=document.getElementById('overviewChart');el.innerHTML='';const logs=getLogs(),today=new Date();let total=0;for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const n=(logs[dayKey(d)]||[]).filter(Boolean).length;total+=n;addBar(el,d.toLocaleDateString(undefined,{weekday:'short'}),n,6)}document.getElementById('overviewSummary').textContent=total+' of 42 routine check-ins recorded over the last 7 days.'}
+function renderReports(){const logs=getLogs(),m=document.getElementById('reportMonth').value,y=document.getElementById('reportYear').value;const md=Object.entries(logs).filter(([k])=>k.startsWith(m)),mc=md.reduce((n,[,a])=>n+a.filter(Boolean).length,0);document.getElementById('monthlyReport').textContent=md.length+' days with entries · '+mc+' routine check-ins completed.';const chart=document.getElementById('monthlyChart');chart.innerHTML='';for(let w=0;w<5;w++){const n=md.filter(([k])=>Math.floor((Number(k.slice(8))-1)/7)===w).reduce((s,[,a])=>s+a.filter(Boolean).length,0);addBar(chart,'W'+(w+1),n,42)}const yd=Object.entries(logs).filter(([k])=>k.startsWith(y)),yc=yd.reduce((n,[,a])=>n+a.filter(Boolean).length,0);document.getElementById('yearlyReport').textContent=yd.length+' days with entries · '+yc+' routine check-ins completed.';const ch=document.getElementById('yearlyChart');ch.innerHTML='';for(let mo=0;mo<12;mo++){const pre=y+'-'+String(mo+1).padStart(2,'0'),n=yd.filter(([k])=>k.startsWith(pre)).reduce((s,[,a])=>s+a.filter(Boolean).length,0);addBar(ch,new Date(Number(y),mo,1).toLocaleDateString(undefined,{month:'short'}),n,186)}}
+function renderCalendar(){const grid=document.getElementById('calendarGrid'),y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();document.getElementById('calendarTitle').textContent=calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});grid.innerHTML='';const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),events=JSON.parse(localStorage.getItem('bvmeEvents')||'{}');for(let i=0;i<first;i++)grid.append(document.createElement('div'));for(let n=1;n<=days;n++){const d=new Date(y,m,n),key=dayKey(d),b=document.createElement('button');b.className='cal-day'+(key===dayKey(selectedDate)?' selected':'')+(key===dayKey(new Date())?' today':'');b.innerHTML='<b>'+n+'</b>';if((events[key]||[]).length){const sp=document.createElement('span');sp.className='dot';sp.textContent=(events[key]||[]).length+' event(s)';b.append(sp)}if(m===0&&shifts.some(([dt])=>Number(dt.split(' ')[0])===n)){const sp=document.createElement('span');sp.className='dot';sp.textContent='Work shift';b.append(sp)}b.onclick=()=>{selectedDate=d;renderCalendar();renderSelectedEvents()};grid.append(b)}}
+function renderSelectedEvents(){const key=dayKey(selectedDate),events=JSON.parse(localStorage.getItem('bvmeEvents')||'{}'),el=document.getElementById('selectedEvents');document.getElementById('selectedDateTitle').textContent=selectedDate.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});el.innerHTML='';(events[key]||[]).forEach((t,i)=>{const row=document.createElement('div');row.className='day row';const span=document.createElement('span');span.textContent=t;const del=document.createElement('button');del.className='btn';del.textContent='Remove';del.onclick=()=>{events[key].splice(i,1);localStorage.setItem('bvmeEvents',JSON.stringify(events));renderCalendar();renderSelectedEvents()};row.append(span,del);el.append(row)});if(!(events[key]||[]).length)el.textContent='No events added for this date.'}
+
+function renderDaily(){const el=document.getElementById('dailyList');el.innerHTML='';daily.forEach((x,i)=>{const label=document.createElement('label');label.className='check';const cb=document.createElement('input');cb.type='checkbox';cb.dataset.daily=i;cb.addEventListener('change',dailyUpdate);label.append(cb,document.createTextNode(x));el.append(label)});dailyUpdate()}
+function dailyUpdate(){const boxes=[...document.querySelectorAll('[data-daily]')],n=boxes.filter(x=>x.checked).length;document.getElementById('dailyProgress').style.width=(n/6*100)+'%';document.getElementById('dailyCount').textContent=n+' of 6 completed today';const all=JSON.parse(localStorage.getItem('bvmeDailyByDate')||'{}');all[dayKey(new Date())]=boxes.map(x=>x.checked);localStorage.setItem('bvmeDailyByDate',JSON.stringify(all));localStorage.setItem('bvmeDaily',JSON.stringify(boxes.map(x=>x.checked)))}
+const shifts=[['6 January','05:00–13:00'],['13 January','12:00–18:00'],['14 January','12:00–18:00'],['15 January','11:00–18:00'],['16 January','11:00–18:00'],['20 January','10:00–18:00'],['25 January','11:00–18:00'],['26 January','12:00–18:00'],['29 January','12:00–18:00'],['30 January','11:00–18:00']];
+document.getElementById('rota').innerHTML=shifts.map(([d,t])=>`<div class="day row"><b>${d}</b><span class="pill">${t}</span></div>`).join('')+'<p class="muted">All other dates in January are days off.</p>';
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-current',x===b?'page':'false')});document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+fields.forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',save);if(el)el.addEventListener('change',save)});
+document.getElementById('export').onclick=()=>{const d=localStorage.getItem('bvme2027')||'{}';const blob=new Blob([d],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='best-version-of-me-2027-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());localStorage.setItem('bvme2027',JSON.stringify(d));load();save();alert('Backup restored.')}catch(err){alert('That backup file could not be read.')}};
+document.getElementById('reset').onclick=()=>{if(confirm('Reset all saved dashboard entries on this device? Download a backup first if you want to keep them.')){localStorage.removeItem('bvme2027');localStorage.removeItem('bvmeDaily');location.reload()}};
+load();renderDaily();renderNutrition();renderCalendar();renderSelectedEvents();renderOverviewChart();renderReports();document.getElementById('prevMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()};document.getElementById('addEvent').onclick=()=>{const v=document.getElementById('eventText').value.trim();if(!v)return;const e=JSON.parse(localStorage.getItem('bvmeEvents')||'{}'),k=dayKey(selectedDate);e[k]=e[k]||[];e[k].push(v);localStorage.setItem('bvmeEvents',JSON.stringify(e));document.getElementById('eventText').value='';renderCalendar();renderSelectedEvents()};document.getElementById('reportMonth').onchange=renderReports;document.getElementById('reportYear').onchange=renderReports;try{const all=JSON.parse(localStorage.getItem('bvmeDailyByDate')||'{}'),a=all[dayKey(new Date())]||JSON.parse(localStorage.getItem('bvmeDaily')||'[]');document.querySelectorAll('[data-daily]').forEach((x,i)=>x.checked=!!a[i]);dailyUpdate()}catch(e){}update();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
