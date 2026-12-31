@@ -17,4 +17,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "BestVersionOfMe"
 include(":app")
-project(":app").projectDir = file("App")
